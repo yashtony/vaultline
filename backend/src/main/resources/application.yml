@@ -1,0 +1,52 @@
+spring:
+  application:
+    name: vaultline-api
+
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/vaultline}
+    username: ${DATABASE_USER:vaultline}
+    password: ${DATABASE_PASSWORD:vaultline}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-binding-errors: always
+
+vaultline:
+  security:
+    jwt:
+      # In production this MUST be overridden by environment variable VAULTLINE_SECURITY_JWT_SECRET
+      # Default below is for local dev only.
+      secret: ${JWT_SECRET:ZmFrZS1zZWNyZXQta2V5LWZvci1sb2NhbC1kZXYtb25seS1jaGFuZ2UtbWUtbm93LXBsZWFzZS0xMjM0NTY3OA==}
+      access-token-ttl-minutes: 15
+      refresh-token-ttl-days: 7
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized
+
+logging:
+  level:
+    com.yashtony.vaultline: INFO
+    org.springframework.security: INFO

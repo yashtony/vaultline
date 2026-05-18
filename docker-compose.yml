@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: vaultline-db
+    environment:
+      POSTGRES_DB:       vaultline
+      POSTGRES_USER:     vaultline
+      POSTGRES_PASSWORD: vaultline
+    ports:
+      - "5432:5432"
+    volumes:
+      - vaultline-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vaultline"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: ./backend
+    container_name: vaultline-api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL:      jdbc:postgresql://db:5432/vaultline
+      DATABASE_USER:     vaultline
+      DATABASE_PASSWORD: vaultline
+      JWT_SECRET:        Y2hhbmdlLW1lLWluLXByb2QtcGxlYXNlLXVzZS1zZWNyZXQtbWFuYWdlci0xMjM0NTY3OA==
+    ports:
+      - "8080:8080"
+
+volumes:
+  vaultline-db-data:

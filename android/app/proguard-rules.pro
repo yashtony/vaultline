@@ -1,0 +1,3 @@
+-keep class com.yashtony.vaultline.** { *; }
+-keepattributes Signature, *Annotation*, InnerClasses, EnclosingMethod
+-dontwarn javax.annotation.**

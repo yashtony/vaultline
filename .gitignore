@@ -1,0 +1,40 @@
+# ----- macOS / Windows -----
+.DS_Store
+Thumbs.db
+
+# ----- IDE -----
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.fleet/
+
+# ----- Java / Maven (backend) -----
+backend/target/
+backend/.mvn/
+backend/dependency-reduced-pom.xml
+*.class
+hs_err_pid*
+
+# ----- Gradle / Android -----
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/captures/
+android/*.apk
+android/*.aab
+.kotlin/
+
+# ----- Logs -----
+*.log
+
+# ----- OS / temp -----
+*.tmp
+*.swp
+
+# ----- Secrets (just in case) -----
+.env
+.env.local
+secrets.yml
